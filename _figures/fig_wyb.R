@@ -10,7 +10,7 @@ THIS_FILE <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), v
 source(file.path(dirname(THIS_FILE), "theme_site.R"))
 init_fonts()
 
-orgs <- readRDS(file.path("C:/Users/Giuseppe/OneDrive - The University of Texas at Dallas",
+orgs <- readRDS(file.path(Sys.getenv("GP_ROOT", "G:/My Drive/main"),
                           "UTD/who-overturns/datasets/org-data-presubmission.rds"))
 
 cat("\n-- verified counts --\n")

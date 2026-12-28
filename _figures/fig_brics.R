@@ -13,11 +13,8 @@ source(file.path(dirname(THIS_FILE), "theme_site.R"))
 init_fonts()
 suppressPackageStartupMessages({ library(sf); library(rnaturalearth) })
 
-# The project lives under OneDrive on both machines, at different mount points.
-B_WIN <- "C:/Users/Giuseppe/OneDrive - The University of Texas at Dallas/UTD/BRICS project"
-B_MAC <- file.path(path.expand("~"), "Library/CloudStorage",
-                   "OneDrive-TheUniversityofTexasatDallas/UTD/BRICS project")
-B <- if (dir.exists(B_WIN)) B_WIN else B_MAC
+# The project lives under GP_ROOT (Google Drive main folder).
+B <- file.path(Sys.getenv("GP_ROOT", "G:/My Drive/main"), "UTD/BRICS project")
 stopifnot(dir.exists(B))
 d  <- read.csv(file.path(B, "data/analysis/BRICS_interest_final_v3.csv"))
 pan <- read.csv(file.path(B, "data/derived/panel_analytical_v6.csv"))
