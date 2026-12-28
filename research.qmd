@@ -22,7 +22,7 @@ title: "Research"
       </div>
       <div class="pub">
         <div class="pub-title">Digital Provision Inclusion in Trade Agreements: the Death of (Digital) Distance through a Gravity Model Approach</div>
-        <div class="pub-meta"><strong>Peressotti, Giuseppe</strong> (2025). <em>European Journal of International Relations</em>. <span class="pub-status">OnlineFirst</span></div>
+        <div class="pub-meta"><strong>Peressotti, Giuseppe</strong> (2026). <em>European Journal of International Relations</em>, 32(4), 1201–1228.</div>
         <div class="pub-links">
           <a class="pub-link" href="https://doi.org/10.1177/13540661251367340" target="_blank" rel="noopener">DOI</a>
           <a class="pub-link" href="papers/peressotti_2025_digital_provisions_published.pdf" target="_blank" rel="noopener">PDF</a>
