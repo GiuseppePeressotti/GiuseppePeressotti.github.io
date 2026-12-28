@@ -10,7 +10,7 @@ THIS_FILE <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), v
 source(file.path(dirname(THIS_FILE), "theme_site.R"))
 init_fonts()
 
-REP <- file.path("C:/Users/Giuseppe/OneDrive - The University of Texas at Dallas",
+REP <- file.path(Sys.getenv("GP_ROOT", "G:/My Drive/main"),
                  "UTD/who-overturns/docs/JPR-paper/replication-package")
 trans <- readRDS(file.path(REP, "cleaned_unique_dataset_transitions.rds"))
 att   <- readRDS(file.path(REP, "cleaned_dataset_attempts.rds"))

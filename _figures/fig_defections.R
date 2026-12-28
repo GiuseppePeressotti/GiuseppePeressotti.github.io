@@ -13,7 +13,7 @@ THIS_FILE <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), v
 source(file.path(dirname(THIS_FILE), "theme_site.R"))
 init_fonts()
 
-panel <- read.csv(file.path("C:/Users/Giuseppe/OneDrive - The University of Texas at Dallas",
+panel <- read.csv(file.path(Sys.getenv("GP_ROOT", "G:/My Drive/main"),
                             "UTD/defections/data/rsg-country-year-panel.csv"),
                   stringsAsFactors = FALSE)
 coded <- panel %>% filter(obs_status == "coded")
