@@ -11,6 +11,7 @@ title: ""
     <img src="job_market_pic.png?v=3" alt="Giuseppe Peressotti" class="header-photo" width="720" height="720" fetchpriority="high">
     <h1 id="home-name" class="header-name">Giuseppe Peressotti</h1>
     <p class="header-institution">The University of Texas at Dallas</p>
+    <p class="header-line">Someone has to read the trade agreements <span>(and digital treaties too)</span></p>
     <span class="header-market">On the 2026–2027 Job Market</span>
 
     <div class="rail-keywords">
