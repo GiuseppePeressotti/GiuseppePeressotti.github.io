@@ -1350,20 +1350,28 @@ footer .footer-text .pub-link:hover { color: var(--accent-hover); }
 }
 
 /* ── Home banner: the line and network shared with the X header ──────────
-   Full-bleed band under the nav, home page only. Content sits on the same
-   1080px measure as .page-home. ── */
+   Full-bleed band under the nav, home page only. The network fills the band
+   edge to edge: the SVG is wider than most screens and is cropped, never
+   stretched, so wider screens show more of it. A mask fades it behind the
+   words. The line sits on the same 1080px measure as .page-home. ── */
 .home-banner {
+  --net-dim: rgba(0, 0, 0, 0.26);
+  --net-fade: linear-gradient(90deg,
+    #000 calc(50% - 690px), var(--net-dim) calc(50% - 550px),
+    var(--net-dim) calc(50% - 20px), #000 calc(50% + 110px));
+  position: relative;
+  overflow: hidden;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
 }
 .home-banner-inner {
+  position: relative;
+  box-sizing: border-box;
   width: min(1080px, calc(100% - 4rem));
+  min-height: 146px;
   margin: 0 auto;
-  padding: 0.6rem 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2.5rem;
 }
 .home-banner-line {
   margin: 0;
@@ -1383,24 +1391,34 @@ footer .footer-text .pub-link:hover { color: var(--accent-hover); }
   color: var(--accent);
 }
 .home-banner-net {
-  flex: 0 1 400px;
-  min-width: 0;
-  height: auto;
-  overflow: visible;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: var(--net-fade);
+  mask-image: var(--net-fade);
 }
-.home-banner-net path { fill: none; stroke: var(--text-tertiary); stroke-opacity: 0.38; stroke-width: 1; }
-.home-banner-net .net-node { fill: var(--text-secondary); }
-.home-banner-net .net-hub { fill: var(--accent); }
+.home-banner-net path { fill: none; stroke-linecap: round; }
+.home-banner-net .net-tie { stroke: var(--text-tertiary); stroke-opacity: 0.38; stroke-width: 1; }
+.home-banner-net .net-node { stroke: var(--text-secondary); stroke-width: 7.5; }
+.home-banner-net .net-hub { stroke: var(--accent); stroke-width: 12; }
 .home-banner + .page-home { padding-top: 2.25rem; }
 
+@media (max-width: 1143px) {
+  /* The line now starts at the page gutter, so the fade follows it. */
+  .home-banner { --net-fade: linear-gradient(90deg, var(--net-dim) 550px, #000 680px); }
+}
 @media (max-width: 820px) {
-  .home-banner-inner { width: auto; padding: 0.75rem 1.5rem; gap: 1.5rem; }
+  .home-banner { --net-fade: linear-gradient(90deg, var(--net-dim) 450px, #000 570px); }
+  .home-banner-inner { width: auto; min-height: 124px; margin: 0 1.5rem; }
   .home-banner-line { font-size: 1.75rem; }
   .home-banner-line span { font-size: 1.25rem; }
   .home-banner + .page-home { padding-top: 2rem; }
 }
 @media (max-width: 560px) {
-  .home-banner-inner { padding: 1rem 1.5rem; }
-  .home-banner-line { font-size: 1.625rem; }
-  .home-banner-net { display: none; }
+  .home-banner {
+    --net-dim: rgba(0, 0, 0, 0.2);
+    --net-fade: linear-gradient(90deg, var(--net-dim) 235px, rgba(0, 0, 0, 0.75) 340px);
+  }
+  .home-banner-line { max-width: 15rem; font-size: 1.625rem; }
 }
